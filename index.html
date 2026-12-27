@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>夕子さんの3か月</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2f6bf6;--blue2:#1b4fd6;--ink:#0f172a;--sub:#5b6577;--line:#e2e8f5;--soft:#eef4ff;--warm:#fff7e8;--warmline:#f3dfb4;--amber:#b7791f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0b1220;overflow:hidden}
+body{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center center;background:#fff;overflow:hidden;border-radius:0}
+#stage::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 520px at 100% 0%,rgba(47,107,246,.10),transparent 62%),radial-gradient(700px 420px at 0% 100%,rgba(47,107,246,.06),transparent 60%);pointer-events:none}
+.s{position:absolute;inset:0;padding:118px 96px 84px;display:none;flex-direction:column}
+.s.on{display:flex}
+.s.center{justify-content:center;align-items:center;text-align:center}
+h1{font-size:64px;line-height:1.36;font-weight:900;letter-spacing:.01em}
+h1 em{font-style:normal;color:var(--blue)}
+h1.sm{font-size:54px}
+.lead{margin-top:18px;font-size:27px;line-height:1.7;color:var(--sub);font-weight:500}
+.body{flex:1;display:flex;align-items:center;justify-content:center;gap:36px;margin-top:26px;min-height:0}
+.foot{position:absolute;left:96px;bottom:34px;font-size:18px;color:#8791a3;font-weight:500}
+.ask{position:absolute;right:96px;bottom:86px;font-size:30px;font-weight:700;color:var(--blue)}
+.num{font-family:Inter,"Zen Kaku Gothic New",sans-serif;font-weight:800;letter-spacing:-.02em}
+
+/* 上の6つの印 */
+#bar{position:absolute;left:96px;right:96px;top:40px;display:flex;gap:10px;align-items:center;z-index:5;transition:opacity .3s}
+#bar.hide{opacity:0}
+#bar .p{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;color:#a3acbd;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff}
+#bar .p i{font-style:normal;font-family:Inter;font-size:14px;font-weight:800;color:#c0c7d6}
+#bar .p.now{color:#fff;background:var(--blue);border-color:var(--blue);box-shadow:0 8px 20px rgba(47,107,246,.28)}
+#bar .p.now i{color:#cfe0ff}
+#bar .p.done{color:var(--blue);border-color:#c9dbff;background:var(--soft)}
+#bar .p.done i{color:#8fb1ff}
+#bar .ar{color:#cdd5e4;font-size:16px}
+
+/* 操作 */
+#nav{position:absolute;right:28px;bottom:22px;display:flex;gap:8px;align-items:center;z-index:9}
+#nav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:22px;cursor:pointer;font-family:inherit}
+#nav button:hover{border-color:var(--blue);color:var(--blue)}
+#nav #next{background:var(--blue);border-color:var(--blue);color:#fff;width:54px;height:54px;font-size:26px;box-shadow:0 8px 20px rgba(47,107,246,.3)}
+#nav .pg{font-family:Inter;font-weight:600;font-size:15px;color:#9aa4b6;margin-right:6px}
+#prog{position:absolute;left:0;bottom:0;height:5px;background:var(--blue);z-index:8;transition:width .3s}
+
+/* 出てくる動き */
+.st{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
+.st.show{opacity:1;transform:none}
+.s.on .in{animation:up .6s ease both}
+.s.on .in.d1{animation-delay:.08s}.s.on .in.d2{animation-delay:.16s}.s.on .in.d3{animation-delay:.24s}.s.on .in.d4{animation-delay:.32s}.s.on .in.d5{animation-delay:.4s}.s.on .in.d6{animation-delay:.48s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* 部品 */
+.card{background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:30px 34px;box-shadow:0 14px 36px rgba(15,23,42,.06)}
+.card.soft{background:var(--soft);border-color:#d6e4ff;box-shadow:none}
+.card.warm{background:var(--warm);border-color:var(--warmline);box-shadow:none}
+.ic{width:84px;height:84px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;flex:none}
+.ic svg{width:44px;height:44px;stroke:var(--blue);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ic.w{background:#fff1d6}.ic.w svg{stroke:var(--amber)}
+.tag{display:inline-block;font-size:19px;font-weight:700;color:var(--blue);background:var(--soft);border-radius:999px;padding:6px 16px}
+.tag.w{color:var(--amber);background:#fff1d6}
+.q{font-size:32px;line-height:1.6;font-weight:700}
+.q::before{content:"「"}.q::after{content:"」"}
+.who{margin-top:10px;font-size:19px;color:#8791a3;font-weight:500}
+.big{font-size:34px;font-weight:900;line-height:1.5}
+.mid{font-size:26px;font-weight:700;line-height:1.6}
+.txt{font-size:23px;line-height:1.75;color:var(--sub);font-weight:500}
+.arrow{font-size:40px;color:#b9c6e2;font-weight:900;flex:none}
+.row{display:flex;align-items:center;gap:22px}
+.col{display:flex;flex-direction:column;gap:20px}
+
+/* 表紙 */
+.cover h1{font-size:92px;line-height:1.25}
+.cover .lead{font-size:30px}
+.strip{display:flex;gap:12px;align-items:center;margin-top:54px}
+.strip span{font-size:22px;font-weight:700;color:var(--blue);background:var(--soft);padding:10px 22px;border-radius:999px}
+.strip b{color:#c3cde0;font-size:18px}
+
+/* 今日の流れ */
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;width:100%}
+.flow .f{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:26px 16px 24px;text-align:center;box-shadow:0 10px 26px rgba(15,23,42,.05)}
+.flow .f i{font-style:normal;font-family:Inter;font-weight:800;font-size:18px;color:#9fb7f3}
+.flow .f b{display:block;font-size:36px;font-weight:900;margin:6px 0 10px}
+.flow .f span{font-size:20px;color:var(--sub);font-weight:500;line-height:1.5;display:block}
+
+/* 1週間 */
+.week{display:grid;grid-template-columns:5fr 2fr;gap:22px;width:100%}
+.week .head{display:flex;gap:8px;margin-bottom:18px}
+.week .head span{flex:1;text-align:center;font-size:21px;font-weight:700;padding:8px 0;border-radius:12px;background:#fff;border:1.5px solid #d6e4ff;color:var(--blue)}
+.week .warm .head span{border-color:var(--warmline);color:var(--amber)}
+.week .items{display:flex;gap:20px}
+.week .item{flex:1;display:flex;align-items:center;gap:18px;background:#fff;border-radius:20px;padding:22px 24px}
+.week .item b{font-size:30px;font-weight:900;line-height:1.4}
+
+/* タイル */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%}
+.tile{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:24px 22px;font-size:27px;font-weight:700;display:flex;align-items:center;gap:14px;box-shadow:0 8px 22px rgba(15,23,42,.05)}
+.tile::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--blue);flex:none}
+
+/* ものさし */
+.scale{width:100%;max-width:1180px}
+.scale .line{position:relative;height:10px;background:#e3e9f5;border-radius:99px;margin:0 90px}
+.scale .line i{position:absolute;left:0;top:0;height:10px;width:0;background:var(--blue);border-radius:99px}
+.scale .pts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:-27px}
+.scale .pt{text-align:center}
+.scale .dot{width:44px;height:44px;border-radius:50%;background:#fff;border:4px solid #cfd8ea;margin:0 auto 14px}
+.scale .pt.now .dot{border-color:var(--blue);background:var(--blue);box-shadow:0 0 0 10px rgba(47,107,246,.14)}
+.scale .pt b{font-size:30px;font-weight:900;display:block}
+.scale .pt span{font-size:21px;color:var(--sub);font-weight:500}
+.scale .pt.now b{color:var(--blue)}
+
+/* 差分 */
+.gap{display:grid;grid-template-columns:1fr 2.2fr 1fr;gap:26px;width:100%;align-items:stretch}
+.gap .end{border-radius:26px;padding:28px 24px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.gap .end b{font-size:34px;font-weight:900}
+.gap .end span{font-size:22px;color:var(--sub);font-weight:500;line-height:1.6}
+.gap .mid3{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.need{display:flex;align-items:center;gap:20px;background:#fff;border:2px dashed #b9cdfb;border-radius:22px;padding:18px 26px}
+.need .n{font-family:Inter;font-weight:800;font-size:30px;color:var(--blue);width:44px}
+.need b{font-size:30px;font-weight:900}
+.need span{display:block;font-size:20px;color:var(--sub);font-weight:500;margin-top:2px}
+
+/* 数字 */
+.money{display:flex;align-items:center;gap:34px}
+.money .m{text-align:center;padding:34px 44px;border-radius:28px}
+.money .m small{display:block;font-size:24px;font-weight:700;color:var(--sub);margin-bottom:6px}
+.money .m .v{font-size:104px;line-height:1.1;color:var(--blue)}
+.money .m .v span{font-size:44px;font-weight:900;font-family:"Zen Kaku Gothic New";margin-left:4px}
+.money .m em{font-style:normal;display:block;font-size:22px;color:var(--sub);font-weight:500;margin-top:8px}
+
+/* 3つの順番 */
+.steps3{display:flex;align-items:stretch;gap:18px;width:100%}
+.steps3 .c{flex:1;border-radius:26px;padding:30px 28px;background:#fff;border:1.5px solid var(--line);box-shadow:0 14px 36px rgba(15,23,42,.06);display:flex;flex-direction:column;gap:14px}
+.steps3 .c .n{font-family:Inter;font-weight:800;font-size:22px;color:#fff;background:var(--blue);width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps3 .c b{font-size:33px;font-weight:900;line-height:1.45}
+.steps3 .c span{font-size:22px;color:var(--sub);font-weight:500;line-height:1.65}
+.steps3 .arrow{align-self:center}
+
+/* 原因 */
+.cause{display:flex;flex-direction:column;gap:16px;width:100%}
+.cause .r{display:grid;grid-template-columns:1.25fr 60px 1fr;align-items:center;gap:10px}
+.cause .l{background:#f6f8fc;border-radius:20px;padding:20px 26px;font-size:27px;font-weight:700;line-height:1.5}
+.cause .l::before{content:"「"}.cause .l::after{content:"」"}
+.cause .rr{background:var(--soft);border:1.5px solid #d6e4ff;border-radius:20px;padding:20px 26px;font-size:28px;font-weight:900;line-height:1.5;color:var(--blue2)}
+.cause .a{text-align:center;color:#b9c6e2;font-size:34px;font-weight:900}
+
+/* 式 */
+.eq{display:flex;align-items:center;gap:26px}
+.eq .b{border-radius:28px;padding:34px 40px;text-align:center;min-width:300px}
+.eq .b b{display:block;font-size:44px;font-weight:900}
+.eq .b span{display:block;font-size:22px;color:var(--sub);font-weight:500;margin-top:8px;line-height:1.5}
+.eq .op{font-size:60px;font-weight:900;color:#b9c6e2}
+.eq .b.res{background:var(--blue);color:#fff;box-shadow:0 18px 40px rgba(47,107,246,.32)}
+.eq .b.res span{color:#dbe7ff}
+
+/* 道 */
+.road{position:relative;width:1408px;height:520px}
+.road svg{position:absolute;inset:0;width:100%;height:100%}
+.road .n{position:absolute;transform:translate(-50%,0);text-align:center;width:300px}
+.road .n .d{font-family:Inter;font-weight:800;font-size:30px;color:var(--blue)}
+.road .n b{display:block;font-size:27px;font-weight:900;margin-top:2px;line-height:1.4}
+.road .n span{display:block;font-size:19px;color:var(--sub);font-weight:500;line-height:1.5;margin-top:2px}
+.road .n.goal .d{color:var(--amber)}
+
+/* 月のスライド */
+.month{display:grid;grid-template-columns:330px 1fr;gap:34px;width:100%;align-items:stretch}
+.month .left{background:var(--blue);color:#fff;border-radius:30px;padding:34px 34px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 18px 40px rgba(47,107,246,.3)}
+.month .left .mn{font-family:Inter;font-weight:800;font-size:150px;line-height:1}
+.month .left .mn span{font-size:40px;font-family:"Zen Kaku Gothic New";font-weight:900;margin-left:6px}
+.month .left .dt{font-size:25px;font-weight:700;margin-top:14px;color:#dbe7ff}
+.month .right{display:flex;flex-direction:column;gap:18px}
+.month .box{border-radius:26px;padding:26px 32px}
+.month .box .lb{font-size:21px;font-weight:700;color:var(--blue);margin-bottom:8px}
+.month .box.can .lb{color:var(--amber)}
+.month .box b{font-size:36px;font-weight:900;line-height:1.5;display:block}
+.month .box p{font-size:22px;color:var(--sub);font-weight:500;line-height:1.7;margin-top:6px}
+.days{display:flex;gap:10px;margin-top:14px}
+.days .dd{flex:1;background:#fff;border-radius:16px;padding:12px 14px;border:1.5px solid #d6e4ff}
+.days .dd i{font-style:normal;font-family:Inter;font-weight:800;font-size:17px;color:var(--blue)}
+.days .dd span{display:block;font-size:19px;font-weight:700;line-height:1.45;margin-top:2px;color:var(--ink)}
+
+/* 見本の枠 */
+.demo{display:grid;grid-template-columns:1fr;width:100%;justify-items:center}
+.pc{width:1152px;height:648px;border-radius:18px;border:10px solid #0f172a;background:#0f172a;box-shadow:0 26px 60px rgba(15,23,42,.28);overflow:hidden;position:relative}
+.pc iframe{width:1280px;height:720px;border:0;transform:scale(.884375);transform-origin:0 0;background:#fff}
+.s.demoS{padding:104px 60px 40px}
+.s.demoS .top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:0 36px}
+.s.demoS h1{font-size:44px}
+.s.demoS .body{margin-top:14px}
+.open{font-size:19px;font-weight:700;color:var(--blue);text-decoration:none;border:1.5px solid #c9dbff;background:#fff;border-radius:999px;padding:9px 20px;white-space:nowrap}
+.phoneRow{display:grid;grid-template-columns:1fr 420px;gap:60px;width:100%;align-items:center;padding:0 40px}
+.phone{width:380px;height:690px;border-radius:44px;border:11px solid #0f172a;background:#0f172a;box-shadow:0 26px 60px rgba(15,23,42,.3);overflow:hidden;position:relative;justify-self:center}
+.phone iframe{width:390px;height:752px;border:0;transform:scale(.918);transform-origin:0 0;background:#fff}
+.note{font-size:18px;color:#8791a3;font-weight:500;margin-top:10px}
+.points{display:flex;flex-direction:column;gap:16px}
+.points .pp{display:flex;gap:16px;align-items:flex-start;font-size:27px;font-weight:700;line-height:1.55}
+.points .pp::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--blue);margin-top:15px;flex:none}
+
+/* 出てくる物 */
+.out{display:grid;grid-template-columns:380px 70px 1fr;gap:10px;align-items:center;width:100%}
+.say{background:var(--ink);color:#fff;border-radius:28px;padding:34px 34px;position:relative}
+.say small{display:block;font-size:20px;color:#9fb1d6;font-weight:700;margin-bottom:10px}
+.say b{font-size:30px;line-height:1.6;font-weight:700}
+.outs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.outs .o{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:22px 22px;box-shadow:0 10px 26px rgba(15,23,42,.05)}
+.outs .o .v{font-size:58px;color:var(--blue);line-height:1.1}
+.outs .o .v span{font-size:25px;font-family:"Zen Kaku Gothic New";font-weight:900;margin-left:3px}
+.outs .o b{display:block;font-size:24px;font-weight:900;margin-top:6px}
+.outs .o em{font-style:normal;display:block;font-size:18px;color:var(--sub);font-weight:500;margin-top:2px}
+
+/* 1週間の時間 */
+.wk{display:flex;gap:14px}
+.wk .dy{width:150px;border-radius:22px;padding:22px 10px;text-align:center;background:var(--soft);border:1.5px solid #d6e4ff}
+.wk .dy b{display:block;font-size:26px;font-weight:900}
+.wk .dy span{display:block;font-size:20px;font-weight:700;color:var(--blue);margin-top:8px;line-height:1.4}
+.wk .dy.off{background:#f6f8fc;border-color:var(--line)}
+.wk .dy.off span{color:#8791a3}
+
+/* 心配 */
+.wor{display:flex;flex-direction:column;gap:16px;width:100%}
+.wor .r{display:grid;grid-template-columns:1fr 60px 1.25fr;align-items:center;gap:10px}
+.wor .l{background:#f6f8fc;border-radius:20px;padding:20px 26px;font-size:26px;font-weight:700;line-height:1.5}
+.wor .l::before{content:"「"}.wor .l::after{content:"」"}
+.wor .rr{background:#fff;border:1.5px solid #d6e4ff;border-radius:20px;padding:20px 26px;font-size:26px;font-weight:700;line-height:1.55}
+.wor .rr em{font-style:normal;color:var(--blue)}
+.wor .a{text-align:center;color:#b9c6e2;font-size:34px;font-weight:900}
+
+/* 最後 */
+.last{display:flex;align-items:stretch;gap:14px;width:100%}
+.last .c{flex:1;border-radius:24px;padding:24px 22px;background:#fff;border:1.5px solid var(--line);box-shadow:0 10px 26px rgba(15,23,42,.05)}
+.last .c i{font-style:normal;font-size:19px;font-weight:700;color:var(--blue)}
+.last .c b{display:block;font-size:28px;font-weight:900;line-height:1.45;margin-top:6px}
+.last .c.g{background:var(--warm);border-color:var(--warmline)}
+.last .c.g i{color:var(--amber)}
+.last .arrow{align-self:center;font-size:30px}
+.okq{margin-top:40px;font-size:66px;font-weight:900;text-align:center}
+.okq em{font-style:normal;color:var(--blue)}
+
+/* 大きさの仕上げ（画面共有で読める大きさに） */
+h1{font-size:70px}
+h1.sm{font-size:60px}
+.s{padding:112px 88px 84px}
+#bar{left:88px;right:88px}
+.foot{left:88px;font-size:20px}
+.ask{right:88px;font-size:36px;bottom:92px}
+.q{font-size:38px}
+.who{font-size:21px}
+.flow .f{padding:40px 14px 36px}
+.flow .f b{font-size:46px;margin:8px 0 12px}
+.flow .f span{font-size:23px}
+.week{grid-template-columns:5fr 2.7fr}
+.week .head span{font-size:25px;padding:10px 0}
+.week .item{padding:30px 26px}
+.week .item b{font-size:37px}
+.ic{width:100px;height:100px}.ic svg{width:52px;height:52px}
+.tiles{gap:20px}
+.tile{font-size:36px;padding:38px 30px;border-radius:24px}
+.tile::before{width:14px;height:14px}
+.col .tile{font-size:33px;padding:30px 28px}
+.scale{max-width:1300px}
+.scale .pt b{font-size:40px}
+.scale .pt span{font-size:25px}
+.scale .dot{width:52px;height:52px}
+.scale .pts{margin-top:-31px}
+.gap{grid-template-columns:1fr 2.3fr 1fr}
+.gap .end b{font-size:38px}
+.gap .end span{font-size:24px}
+.need{padding:26px 30px}
+.need .n{font-size:38px}
+.need b{font-size:37px}
+.need span{font-size:23px}
+.money .m{padding:44px 54px}
+.money .m small{font-size:28px}
+.money .m .v{font-size:132px}
+.money .m .v span{font-size:52px}
+.money .m em{font-size:25px}
+.steps3 .c{padding:40px 32px;gap:18px}
+.steps3 .c .n{width:54px;height:54px;font-size:26px}
+.steps3 .c b{font-size:38px}
+.steps3 .c span{font-size:25px}
+.cause{gap:20px}
+.cause .l{font-size:30px;padding:28px 30px}
+.cause .rr{font-size:32px;padding:28px 30px}
+.eq .b{padding:44px 44px;min-width:330px}
+.eq .b b{font-size:52px}
+.eq .b span{font-size:25px}
+.road .n .d{font-size:34px}
+.road .n b{font-size:30px}
+.road .n span{font-size:21px}
+.month{grid-template-columns:390px 1fr}
+.month .left .mn{font-size:180px}
+.month .left .mn span{font-size:46px}
+.month .left .dt{font-size:29px}
+.month .box{padding:34px 38px}
+.month .box .lb{font-size:24px}
+.month .box b{font-size:43px}
+.month .box p{font-size:26px}
+.days .dd{padding:16px 16px}
+.days .dd i{font-size:20px}
+.days .dd span{font-size:23px}
+.points .pp{font-size:32px}
+.open{font-size:21px}
+.note{font-size:20px}
+.okq.dkq{font-size:68px;line-height:1.4;margin-top:46px}
+.phoneRow.mid{grid-template-columns:minmax(0,1fr) 398px minmax(0,1fr);gap:60px;padding:0}
+.phoneRow.mid h1{font-size:62px;line-height:1.36;white-space:nowrap}
+.phoneRow.mid .phone{width:398px;height:722px}
+.phoneRow.mid .phone iframe{transform:scale(.9641)}
+.phoneRow.mid .pl{justify-self:end}
+.phoneRow.mid .points{gap:20px}
+.phoneRow.mid .points .pp{font-size:28px;white-space:nowrap}
+.phoneRow.mid .note{white-space:nowrap}
+.out{grid-template-columns:430px 70px 1fr}
+.say{padding:40px 38px}
+.say small{font-size:23px}
+.say b{font-size:34px}
+.outs{gap:18px}
+.outs .o{padding:28px 26px}
+.outs .o .v{font-size:74px}
+.outs .o .v span{font-size:30px}
+.outs .o b{font-size:29px}
+.outs .o em{font-size:21px}
+.wk .dy{width:178px;padding:30px 10px}
+.wk .dy b{font-size:32px}
+.wk .dy span{font-size:25px}
+.mid{font-size:31px}
+.wor{gap:20px}
+.wor .l{font-size:29px;padding:26px 30px}
+.wor .rr{font-size:31px;padding:26px 30px}
+.last .c{padding:30px 24px}
+.last .c i{font-size:22px}
+.last .c b{font-size:31px}
+.okq{font-size:76px;margin-top:54px}
+.cover h1{font-size:110px}
+.cover .lead{font-size:31px}
+.strip span{font-size:25px;padding:12px 26px}
+.s.demoS h1{font-size:46px}
+.steps3 .c b,.last .c b{white-space:nowrap}
+/* 話しかけるだけ */
+.talk{display:flex;align-items:stretch;gap:16px;width:100%}
+.talk .t{flex:1;border-radius:30px;padding:40px 30px 36px;text-align:center;background:#fff;border:1.5px solid var(--line);box-shadow:0 14px 36px rgba(15,23,42,.06);display:flex;flex-direction:column;align-items:center;gap:16px}
+.talk .t.me{border-color:#c9dbff}
+.talk .t.ai{background:#f6f8fc;box-shadow:none}
+.talk .who2{font-size:21px;font-weight:700;padding:6px 18px;border-radius:999px;background:var(--soft);color:var(--blue)}
+.talk .t.ai .who2{background:#e7ecf5;color:#5b6577}
+.talk .t b{font-size:44px;font-weight:900}
+.talk .t p{font-size:25px;color:var(--sub);font-weight:500;line-height:1.6}
+.talk .arrow{align-self:center}
+.micwrap{position:relative;width:150px;height:150px;display:flex;align-items:center;justify-content:center}
+.micwrap .mic{position:relative;z-index:2;width:118px;height:118px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(47,107,246,.35)}
+.micwrap .mic svg{width:58px;height:58px;stroke:#fff;fill:none;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
+.micwrap i{position:absolute;inset:16px;border-radius:50%;border:3px solid rgba(47,107,246,.45);animation:ring 2.200s ease-out infinite}
+.micwrap i:nth-child(2){animation-delay:.7s}.micwrap i:nth-child(3){animation-delay:1.400s}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.550);opacity:0}}
+.bigic{width:150px;height:150px;display:flex;align-items:center;justify-content:center}
+.bigic span{width:118px;height:118px;border-radius:50%;background:#e7ecf5;display:flex;align-items:center;justify-content:center}
+.bigic svg{width:60px;height:60px;stroke:#5b6577;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bigic.b span{background:var(--soft)}.bigic.b svg{stroke:var(--blue)}
+.bubble{font-size:27px;font-weight:700;background:var(--ink);color:#fff;border-radius:18px;padding:14px 22px;line-height:1.5;position:relative}
+.bubble::before{content:"";position:absolute;left:50%;top:-9px;width:18px;height:18px;background:var(--ink);transform:translateX(-50%) rotate(45deg);border-radius:3px}
+.say .mk{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.say .mk span{width:54px;height:54px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center}
+.say .mk svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2.400;stroke-linecap:round;stroke-linejoin:round}
+.say .mk small{margin:0}
+.last .c b{font-size:31px}
+.last .c{padding:28px 20px}
+.cause .r{grid-template-columns:1.1fr 50px 1fr}
+.cause .rr{font-size:30px;padding:28px 26px}
+.road .n span{background:rgba(255,255,255,.85);border-radius:8px}
+/* 上の印を普段の言葉にした分の幅合わせ */
+.flow{gap:12px}
+.flow .f{padding:40px 8px 36px}
+.flow .f b{font-size:32px;white-space:nowrap}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 48 48"><path d="M7 22 24 8l17 14"/><path d="M11 20v19h26V20"/><path d="M20 39V28h8v11"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 48 48"><path d="M10 18h28l-2 22H12z"/><path d="M17 18v-3a7 7 0 0 1 14 0v3"/><path d="M19 27h10"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 48 48"><path d="M5 14h24v20H5z"/><path d="M29 20h8l6 7v7H29"/><circle cx="14" cy="36" r="4"/><circle cx="35" cy="36" r="4"/><path d="M9 22h16"/></symbol>
+    <symbol id="i-shop" viewBox="0 0 48 48"><path d="M7 20 10 9h28l3 11"/><path d="M7 20c0 3 2.5 5 5.5 5s5.5-2 5.5-5c0 3 2.700 5 6 5s6-2 6-5c0 3 2.500 5 5.500 5S41 23 41 20"/><path d="M10 25v15h28V25"/><path d="M20 40V31h8v9"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 48 48"><rect x="11" y="6" width="26" height="36" rx="4"/><path d="M16 14h16"/><path d="M17 23h2M24 23h2M31 23h0M17 30h2M24 30h2M31 30h0M17 36h2M24 36h2M31 36h0"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 48 48"><path d="M8 10h32v22H22l-9 8v-8H8z"/><path d="M16 19h16M16 25h10"/></symbol>
+    <symbol id="i-mega" viewBox="0 0 48 48"><path d="M8 20v8h6l14 9V11L14 20z"/><path d="M34 18c2 2 2 10 0 12"/><path d="M38 13c5 5 5 17 0 22"/></symbol>
+    <symbol id="i-yen" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M17 14l7 10 7-10M17 25h14M17 30h14M24 24v11"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 48 48"><rect x="18" y="6" width="12" height="22" rx="6"/><path d="M11 22a13 13 0 0 0 26 0"/><path d="M24 35v7M17 42h14"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 48 48"><path d="M24 6l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><path d="M38 32l1.500 4 4 1.500-4 1.500-1.500 4-1.500-4-4-1.500 4-1.500z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M16 24.500l6 6 11-12"/></symbol>
+    <symbol id="i-needle" viewBox="0 0 48 48"><path d="M9 39 34 14"/><path d="M34 14c2-5 7-6 7-6s-1 5-6 7"/><path d="M12 30c-4 0-6 3-6 6M20 36c0 3-2 6-6 6"/></symbol>
+  </defs>
+</svg>
+
+<div id="stage">
+  <div id="bar" class="hide">
+    <span class="p" data-k="理想"><i>01</i>なりたい姿</span><span class="ar">›</span>
+    <span class="p" data-k="現状"><i>02</i>今の夕子さん</span><span class="ar">›</span>
+    <span class="p" data-k="差分"><i>03</i>足りない物</span><span class="ar">›</span>
+    <span class="p" data-k="課題"><i>04</i>取り組むこと</span><span class="ar">›</span>
+    <span class="p" data-k="原因"><i>05</i>止まった理由</span><span class="ar">›</span>
+    <span class="p" data-k="解決策"><i>06</i>進め方</span>
+  </div>
+
+  <!-- 表紙 -->
+  <section class="s center cover" data-sec="">
+    <p class="tag in">夕子さん専用</p>
+    <h1 class="in d1" style="margin-top:22px">これからの<em>3か月</em></h1>
+    <p class="lead in d2">12月23日のお話と、12月26日にいただいたお返事をもとに、まとめました。</p>
+    <div class="strip in d3"><span>なりたい姿</span><b>›</b><span>今の夕子さん</span><b>›</b><span>足りない物</span><b>›</b><span>取り組むこと</span><b>›</b><span>止まった理由</span><b>›</b><span>進め方</span></div>
+  </section>
+
+  <!-- 今日の流れ -->
+  <section class="s" data-sec="">
+    <h1 class="in">今日は、<em>この順番</em>でお話しします。</h1>
+    <div class="body">
+      <div class="flow">
+        <div class="f in d1"><i>01</i><b>なりたい姿</b><span>2〜3年後の暮らし</span></div>
+        <div class="f in d2"><i>02</i><b>今の夕子さん</b><span>今の仕事と、AI</span></div>
+        <div class="f in d3"><i>03</i><b>足りない物</b><span>3つあります</span></div>
+        <div class="f in d4"><i>04</i><b>取り組むこと</b><span>3つを、順番に</span></div>
+        <div class="f in d5"><i>05</i><b>止まった理由</b><span>夕子さんの言葉から</span></div>
+        <div class="f in d6"><i>06</i><b>進め方</b><span>3か月でやること</span></div>
+      </div>
+    </div>
+    <p class="ask">よろしいですか？</p>
+  </section>
+
+  <!-- 理想 1 -->
+  <section class="s" data-sec="理想">
+    <h1 class="in">平日は<em>在宅</em>。土日は<em>お店かキッチンカー</em>。</h1>
+    <div class="body">
+      <div class="week">
+        <div class="card soft in d1">
+          <div class="head"><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span></div>
+          <div class="items">
+            <div class="item"><div class="ic"><svg><use href="#i-home"/></svg></div><b>在宅で<br>事務代行</b></div>
+            <div class="item"><div class="ic"><svg><use href="#i-needle"/></svg></div><b>作品づくり</b></div>
+          </div>
+        </div>
+        <div class="card warm in d2">
+          <div class="head"><span>土</span><span>日</span></div>
+          <div class="items">
+            <div class="item"><div class="ic w"><svg><use href="#i-truck"/></svg></div><b>お店か<br>キッチンカー</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="foot">12月26日にいただいたお返事から</p>
+  </section>
+
+  <!-- 理想 2 -->
+  <section class="s" data-sec="理想">
+    <h1 class="in"><em>2〜3年後</em>に、兵庫・大阪で。</h1>
+    <div class="body" style="gap:30px">
+      <div class="card in d1" style="flex:1.25">
+        <p class="q">お店とか定年もないし、自分が体が動く間はできる</p>
+        <p class="who">12月23日の、夕子さんの言葉</p>
+      </div>
+      <div class="col" style="flex:1">
+        <div class="tile in d2">キッチンカーか、お店</div>
+        <div class="tile in d3">おやつ系のベビーカステラ</div>
+        <div class="tile in d4">学祭などに出したい</div>
+      </div>
+    </div>
+    <p class="ask">合っていますか？</p>
+  </section>
+
+  <!-- 現状 1 -->
+  <section class="s" data-sec="現状">
+    <h1 class="in">今は、経理と事務を<em>1人で</em>。</h1>
+    <div class="body">
+      <div class="tiles">
+        <div class="tile in d1">記帳</div>
+        <div class="tile in d1">見積もりづくり</div>
+        <div class="tile in d2">請求書づくり</div>
+        <div class="tile in d2">売掛金の管理</div>
+        <div class="tile in d3">社会保険の手続き</div>
+        <div class="tile in d3">許可の更新の資料</div>
+      </div>
+    </div>
+    <p class="foot">12月23日のお話から。記帳の代行もされています。</p>
+  </section>
+
+  <!-- 現状 2 -->
+  <section class="s" data-sec="現状">
+    <h1 class="in">AIは、<em>相談に使う</em>ところまで。</h1>
+    <div class="body" style="flex-direction:column;gap:56px">
+      <div class="scale in d1">
+        <div class="line"><i style="width:0"></i></div>
+        <div class="pts">
+          <div class="pt now"><div class="dot"></div><b>相談する</b><span>今の夕子さん</span></div>
+          <div class="pt"><div class="dot"></div><b>頼む</b><span>作ってもらう</span></div>
+          <div class="pt"><div class="dot"></div><b>任せる</b><span>確かめるだけ</span></div>
+        </div>
+      </div>
+      <div class="row in d2" style="gap:22px">
+        <div class="card" style="padding:22px 30px"><p class="q" style="font-size:27px">普通のAIすら、あんまり分かってない</p></div>
+        <div class="card" style="padding:22px 30px"><p class="q" style="font-size:27px">何をしていいかが、もう全然分かってない状態</p></div>
+      </div>
+    </div>
+    <p class="foot">12月23日の、夕子さんの言葉</p>
+  </section>
+
+  <!-- 差分 1 -->
+  <section class="s" data-sec="差分" data-steps="3">
+    <h1 class="in">なりたい姿まで、足りない物は<em>3つ</em>。</h1>
+    <div class="body">
+      <div class="gap">
+        <div class="end card in d1" style="background:#f6f8fc;box-shadow:none"><span class="tag" style="align-self:center;background:#e7ecf5;color:#5b6577">今</span><b>経理と事務</b><span>会社で、1人で</span></div>
+        <div class="mid3">
+          <div class="need st" data-s="1"><span class="n">1</span><div><b>在宅で受ける、仕事の形</b><span>事務代行を、家でできる形に</span></div></div>
+          <div class="need st" data-s="2"><span class="n">2</span><div><b>お店の資金</b><span>キッチンカーかお店を始めるお金</span></div></div>
+          <div class="need st" data-s="3"><span class="n">3</span><div><b>知ってもらう場所</b><span>作品とお店を知らせるSNS</span></div></div>
+        </div>
+        <div class="end card warm in d2"><span class="tag w" style="align-self:center">なりたい姿</span><b>在宅と、お店</b><span>平日は在宅<br>土日はお店か<br>キッチンカー</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 差分 2 数字 -->
+  <section class="s" data-sec="差分">
+    <h1 class="in">お店なら、<em>800万円</em>ほど。</h1>
+    <div class="body">
+      <div class="money">
+        <div class="m card in d1"><small>お店を始めるお金</small><div class="v num">800<span>万円ほど</span></div></div>
+        <div class="arrow in d2">›</div>
+        <div class="m card soft in d2"><small>3年でためるなら</small><div class="v num"><span style="margin:0 6px 0 0">月</span>23<span>万円ほど</span></div><em>今の収入に、足していく分</em></div>
+      </div>
+    </div>
+    <p class="foot">12月23日に、一緒に計算した数字です。目指す数字で、結果をお約束するものではありません。</p>
+  </section>
+
+  <!-- 課題 -->
+  <section class="s" data-sec="課題" data-steps="3">
+    <h1 class="in">取り組むことは<em>3つ</em>。順番が大事です。</h1>
+    <div class="body">
+      <div class="steps3">
+        <div class="c st" data-s="1"><span class="n">1</span><b>AIに仕事を<br>任せられる</b><span>今している事務の仕事から</span></div>
+        <div class="arrow st" data-s="2">›</div>
+        <div class="c st" data-s="2"><span class="n">2</span><b>在宅の事務代行で<br>収入の柱をつくる</b><span>お店の資金に向けて</span></div>
+        <div class="arrow st" data-s="3">›</div>
+        <div class="c st" data-s="3"><span class="n">3</span><b>SNSで作品とお店を<br>知ってもらう</b><span>ハンドメイド、キッチンカー</span></div>
+      </div>
+    </div>
+    <p class="foot">12月23日に決めた順番です。先に収入づくり、そのあとにSNS。</p>
+  </section>
+
+  <!-- 原因 1 -->
+  <section class="s" data-sec="原因" data-steps="3">
+    <h1 class="in sm">止まっていた理由は、<em>3つ</em>だと考えています。</h1>
+    <div class="body">
+      <div class="cause">
+        <div class="r st" data-s="1"><div class="l">私はそんな得意分野がないのに</div><div class="a">›</div><div class="rr">得意分野を、新しく探そうとしていた</div></div>
+        <div class="r st" data-s="2"><div class="l">何を題材にするかっていうところからもう止まってしまって</div><div class="a">›</div><div class="rr">題材を、先に1人で決めようとしていた</div></div>
+        <div class="r st" data-s="3"><div class="l">何をしていいかが、もう全然分かってない</div><div class="a">›</div><div class="rr">進める順番が、決まっていなかった</div></div>
+      </div>
+    </div>
+    <p class="foot">左は12月23日の夕子さんの言葉。右は、こちらの考えです。</p>
+    <p class="ask">合っていますか？</p>
+  </section>
+
+  <!-- 原因 2 -->
+  <section class="s" data-sec="原因">
+    <h1 class="in">得意分野は、<em>もう持っています</em>。</h1>
+    <div class="body" style="flex-direction:column;gap:40px">
+      <div class="eq">
+        <div class="b card in d1"><b>経理と事務</b><span>1人で受け持ってきた経験</span></div>
+        <div class="op in d2">×</div>
+        <div class="b card soft in d2"><b>AI</b><span>くり返しの作業を任せる</span></div>
+        <div class="op in d3">＝</div>
+        <div class="b res in d3"><b>在宅の事務代行</b><span>平日の、なりたい姿</span></div>
+      </div>
+      <div class="card in d4" style="padding:20px 34px"><p class="q" style="font-size:26px">届け出とか、自分で勉強してできるようになって</p><p class="who" style="margin-top:4px">11月23日の、夕子さんの言葉</p></div>
+    </div>
+  </section>
+
+  <!-- 解決策 扉：道 -->
+  <section class="s" data-sec="解決策">
+    <h1 class="in">3か月の道を、<em>日付まで</em>決めました。</h1>
+    <div class="body">
+      <div class="road in d1">
+        <svg viewBox="0 0 1408 520" fill="none">
+          <path d="M70 430 C 330 420, 420 330, 560 300 S 820 220, 960 170 S 1220 90, 1338 60" stroke="#d6e4ff" stroke-width="14" stroke-linecap="round"/>
+          <path d="M70 430 C 330 420, 420 330, 560 300 S 820 220, 960 170" stroke="#2f6bf6" stroke-width="14" stroke-linecap="round"/>
+          <path d="M960 170 S 1220 90, 1338 60" stroke="#f0c36a" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 26"/>
+          <circle cx="70" cy="430" r="20" fill="#fff" stroke="#2f6bf6" stroke-width="8"/>
+          <circle cx="330" cy="398" r="20" fill="#fff" stroke="#2f6bf6" stroke-width="8"/>
+          <circle cx="640" cy="278" r="20" fill="#fff" stroke="#2f6bf6" stroke-width="8"/>
+          <circle cx="960" cy="170" r="24" fill="#2f6bf6" stroke="#fff" stroke-width="8"/>
+          <circle cx="1338" cy="60" r="24" fill="#f0c36a" stroke="#fff" stroke-width="8"/>
+        </svg>
+        <div class="n" style="left:110px;top:460px;width:220px"><div class="d">12/28</div><b>スタート</b></div>
+        <div class="n" style="left:318px;top:212px"><div class="d">1/26</div><b>1か月目</b><span>AIに頼む形ができる</span></div>
+        <div class="n" style="left:640px;top:314px"><div class="d">2/25</div><b>2か月目</b><span>仕事を1つ、任せられる</span></div>
+        <div class="n" style="left:960px;top:212px"><div class="d">3/27</div><b>3か月目</b><span>在宅の事務代行の形と、<br>SNSの題材</span></div>
+        <div class="n goal" style="left:1240px;top:104px;width:300px"><div class="d">2〜3年後</div><b>お店か<br>キッチンカー</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1か月目 -->
+  <section class="s" data-sec="解決策">
+    <div class="body" style="margin-top:0">
+      <div class="month">
+        <div class="left in"><div class="mn">1<span>か月目</span></div><div class="dt">12月28日 〜 1月26日</div></div>
+        <div class="right">
+          <div class="box card soft in d1"><div class="lb">やること</div><b>くり返しの事務を1つ、AIに頼む形にする</b>
+            <div class="days">
+              <div class="dd"><i>1日目</i><span>準備をする</span></div>
+              <div class="dd"><i>5日目</i><span>作業を決める</span></div>
+              <div class="dd"><i>10日目</i><span>通しで任せる</span></div>
+              <div class="dd"><i>30日目</i><span>時間を確かめる</span></div>
+            </div>
+          </div>
+          <div class="box card warm can in d2"><div class="lb">できるようになること</div><b>同じ頼み方で、AIに頼める</b><p>たとえば、記帳の代行の仕訳入力。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2か月目 -->
+  <section class="s" data-sec="解決策">
+    <div class="body" style="margin-top:0">
+      <div class="month">
+        <div class="left in"><div class="mn">2<span>か月目</span></div><div class="dt">1月27日 〜 2月25日</div></div>
+        <div class="right">
+          <div class="box card soft in d1"><div class="lb">やること</div><b>2つ目の作業も、手順ごとAIに渡す</b><p>たとえば、請求書づくりや、入金の確かめ。毎週1回、見直します。</p></div>
+          <div class="box card warm can in d2"><div class="lb">できるようになること</div><b>事務の仕事を1つ、AIに任せられる</b><p>夕子さんは、確かめるだけ。在宅の事務代行につながる実績です。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 話しかけるだけ -->
+  <section class="s" data-sec="解決策">
+    <h1 class="in">夕子さんがやるのは、<em>話しかけるだけ</em>。</h1>
+    <div class="body">
+      <div class="talk">
+        <div class="t me in d1"><span class="who2">夕子さん</span><div class="micwrap"><i></i><i></i><i></i><div class="mic"><svg><use href="#i-mic"/></svg></div></div><b>話しかける</b><div class="bubble">このメモを、仕訳にして。</div></div>
+        <div class="arrow in d2">›</div>
+        <div class="t ai in d2"><span class="who2">AI</span><div class="bigic"><span><svg><use href="#i-spark"/></svg></span></div><b>AIが進める</b><p>仕訳を入れる。<br>請求書を作る。</p></div>
+        <div class="arrow in d3">›</div>
+        <div class="t me in d3"><span class="who2">夕子さん</span><div class="bigic b"><span><svg><use href="#i-check"/></svg></span></div><b>確かめる</b><p>合っているかを、<br>見るだけ。</p></div>
+      </div>
+    </div>
+    <p class="foot">キーボードで打たなくても、声で頼めます。次のページで、動く様子をお見せします。</p>
+  </section>
+
+  <!-- 見本：経理 -->
+  <section class="s demoS" data-sec="解決策">
+    <div class="top"><h1 class="in">夕子さんのいつもの仕事で、<em>やってみます</em>。</h1><a class="open" href="mihon/chat.html#keiri" target="_blank" rel="noopener">大きく開く ↗</a></div>
+    <div class="body"><div class="demo"><div class="pc"><iframe data-src="mihon/chat.html#keiri-play" title="話しかけて経理の仕事を頼む見本"></iframe></div></div></div>
+  </section>
+
+  <!-- 3か月目 -->
+  <section class="s" data-sec="解決策">
+    <div class="body" style="margin-top:0">
+      <div class="month">
+        <div class="left in"><div class="mn">3<span>か月目</span></div><div class="dt">2月26日 〜 3月27日</div></div>
+        <div class="right">
+          <div class="box card soft in d1"><div class="lb">やること</div><b>在宅の事務代行で、使える形にまとめる</b><p>作品の紹介と、SNSの題材も、AIと作ります。</p></div>
+          <div class="box card warm can in d2"><div class="lb">できるようになること</div><b>手伝えることを、人に見せられる</b><p>SNSの題材も決まっています。次の3か月の道を決めます。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 見本：ハンドメイド -->
+  <section class="s" data-sec="解決策">
+    <div class="body" style="margin-top:0">
+      <div class="phoneRow mid">
+        <div class="pl">
+          <p class="tag in">3か月目と、その先</p>
+          <h1 class="in d1" style="margin-top:22px">作品を知らせる<br><em>ページ</em>も、<br>AIと。</h1>
+        </div>
+        <div class="phone in d1"><iframe data-src="mihon/handmade.html" title="ハンドメイドのページの見本"></iframe></div>
+        <div class="pr">
+          <div class="points in d2">
+            <div class="pp">バッグや小物の紹介</div>
+            <div class="pp">作っている手元</div>
+            <div class="pp">販売のお知らせ</div>
+          </div>
+          <p style="margin-top:38px" class="in d3"><a class="open" href="mihon/handmade.html" target="_blank" rel="noopener">大きく開く ↗</a></p>
+          <p class="note in d3">見本です。名前と内容は仮のものです。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 見本：キッチンカー -->
+  <section class="s" data-sec="解決策">
+    <div class="body" style="margin-top:0">
+      <div class="phoneRow mid">
+        <div class="pl">
+          <p class="tag w in">2〜3年後に向けて</p>
+          <h1 class="in d1" style="margin-top:22px">お店を知らせる<br><em>ページ</em>も、<br>同じ作り方。</h1>
+        </div>
+        <div class="phone in d1"><iframe data-src="mihon/kitchencar.html" title="キッチンカーのページの見本"></iframe></div>
+        <div class="pr">
+          <div class="points in d2">
+            <div class="pp">ベビーカステラの紹介</div>
+            <div class="pp">兵庫・大阪の出店のお知らせ</div>
+            <div class="pp">SNSからの入口</div>
+          </div>
+          <p style="margin-top:38px" class="in d3"><a class="open" href="mihon/kitchencar.html" target="_blank" rel="noopener">大きく開く ↗</a></p>
+          <p class="note in d3">見本です。名前と内容は仮のものです。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 見本：SNS -->
+  <section class="s demoS" data-sec="解決策">
+    <div class="top"><h1 class="in">SNSの題材も、<em>話しかけて決めます</em>。</h1><a class="open" href="mihon/chat.html#sns" target="_blank" rel="noopener">大きく開く ↗</a></div>
+    <div class="body"><div class="demo"><div class="pc"><iframe data-src="mihon/chat.html#sns-play" title="話しかけてSNSの準備を頼む見本"></iframe></div></div></div>
+  </section>
+
+  <!-- 出てくる物 -->
+  <section class="s" data-sec="解決策">
+    <h1 class="in">話しかけるだけで、<em>ここまで</em>出てきます。</h1>
+    <div class="body">
+      <div class="out">
+        <div class="say in d1"><div class="mk"><span><svg><use href="#i-mic"/></svg></span><small>たとえば、この一言</small></div><b>「12月分の記帳を<br>お願い。<br>分からない所は<br>聞いてください。」</b></div>
+        <div class="arrow in d2" style="text-align:center">›</div>
+        <div class="outs">
+          <div class="o in d2"><div class="v num">8<span>件</span></div><b>仕訳の入力</b><em>確かめるだけ</em></div>
+          <div class="o in d3"><div class="v num">1<span>枚</span></div><b>請求書</b><em>計算まで入った形</em></div>
+          <div class="o in d3"><div class="v num">5<span>件</span></div><b>入金の確かめ</b><em>まだの分を上に</em></div>
+          <div class="o in d4"><div class="v num">7<span>本</span></div><b>SNSの投稿</b><em>1週間分の文と写真</em></div>
+          <div class="o in d4"><div class="v num">3<span>つ</span></div><b>題材の案</b><em>質問に答えるだけ</em></div>
+          <div class="o in d5"><div class="v num">2<span>つ</span></div><b>知らせるページ</b><em>作品と、お店</em></div>
+        </div>
+      </div>
+    </div>
+    <p class="foot">今お見せした見本の中の数です。出てきた物は、夕子さんが確かめてから使います。</p>
+  </section>
+
+  <!-- 時間 -->
+  <section class="s" data-sec="解決策">
+    <h1 class="in">使う時間は、<em>1日30分〜1時間</em>。</h1>
+    <div class="body" style="flex-direction:column;gap:34px">
+      <div class="wk in d1">
+        <div class="dy"><b>1日目</b><span>30分〜<br>1時間</span></div>
+        <div class="dy"><b>2日目</b><span>30分〜<br>1時間</span></div>
+        <div class="dy"><b>3日目</b><span>30分〜<br>1時間</span></div>
+        <div class="dy"><b>4日目</b><span>30分〜<br>1時間</span></div>
+        <div class="dy"><b>5日目</b><span>30分〜<br>1時間</span></div>
+        <div class="dy"><b>6日目</b><span>30分〜<br>1時間</span></div>
+        <div class="dy off"><b>7日目</b><span>お休み</span></div>
+      </div>
+      <p class="mid in d2" style="color:var(--sub)">止まった日があっても、次の日に、同じ所から続けます。</p>
+    </div>
+    <p class="foot">12月23日にお話しした時間です。週に1日は休みます。</p>
+  </section>
+
+  <!-- 心配 -->
+  <section class="s" data-sec="解決策" data-steps="3">
+    <h1 class="in sm">心配なことは、<em>先に</em>決めておきます。</h1>
+    <div class="body">
+      <div class="wor">
+        <div class="r st" data-s="1"><div class="l">そこが一番難しいですよね。その指示の出し方っていうの</div><div class="a">›</div><div class="rr">頼み方の文を、<em>そのまま使える形</em>で用意します</div></div>
+        <div class="r st" data-s="2"><div class="l">何を題材にするかっていうところからもう止まってしまって</div><div class="a">›</div><div class="rr">題材は、<em>AIに質問されながら</em>決めます</div></div>
+        <div class="r st" data-s="3"><div class="l">そういうことができるかみたいなところで、また止まる</div><div class="a">›</div><div class="rr">小さく分けて、<em>日付まで</em>順番を決めてあります</div></div>
+      </div>
+    </div>
+    <p class="foot">左は、11月23日と12月23日の夕子さんの言葉です。</p>
+  </section>
+
+  <!-- できそうか -->
+  <section class="s" data-sec="解決策" style="justify-content:center">
+    <p class="tag in" style="align-self:center;font-size:22px;margin-bottom:26px">夕子さんがやること</p>
+    <div class="last dk">
+      <div class="c in d1"><i>1</i><b>声で<br>話しかける</b></div>
+      <div class="arrow in d2">›</div>
+      <div class="c in d2"><i>2</i><b>聞かれたら<br>答える</b></div>
+      <div class="arrow in d3">›</div>
+      <div class="c in d3"><i>3</i><b>合っているか<br>見る</b></div>
+      <div class="arrow in d4">＋</div>
+      <div class="c g in d4"><i>使う時間</i><b>1日30分〜<br>1時間</b></div>
+    </div>
+    <p class="okq dkq in d5">このくらいなら、夕子さんにも<br><em>できそうでしょうか？</em></p>
+    <p class="foot">難しそうな所があれば、そのまま教えてください。</p>
+  </section>
+
+  <!-- 最後 -->
+  <section class="s" data-sec="解決策" style="justify-content:center">
+    <div class="last">
+      <div class="c in d1"><i>1〜2か月目</i><b>AIに仕事を<br>任せられる</b></div>
+      <div class="arrow in d2">›</div>
+      <div class="c in d2"><i>3か月目から</i><b>在宅の事務代行で<br>収入の柱をつくる</b></div>
+      <div class="arrow in d3">›</div>
+      <div class="c in d3"><i>3か月目と、その先</i><b>SNSで作品とお店を<br>知ってもらう</b></div>
+      <div class="arrow in d4">›</div>
+      <div class="c g in d4"><i>2〜3年後</i><b>お店か<br>キッチンカー</b></div>
+    </div>
+    <p class="okq in d5">この順番で、<em>よろしいですか？</em></p>
+    <p class="foot">目指す道のりです。結果をお約束するものではありません。</p>
+  </section>
+
+  <div id="prog"></div>
+  <div id="nav"><span class="pg" id="pg"></span><button id="prev" aria-label="前へ">‹</button><button id="next" aria-label="次へ">›</button></div>
+</div>
+
+<script>
+(() => {
+  const stage = document.getElementById('stage');
+  const slides = [...document.querySelectorAll('.s')];
+  const bar = document.getElementById('bar'), pills = [...bar.querySelectorAll('.p')];
+  const order = pills.map(p => p.dataset.k);
+  let i = 0, step = 0;
+  const fit = () => {
+    const k = Math.min(innerWidth / 1600, innerHeight / 900);
+    stage.style.transform = 'translate(-50%,-50%) scale(' + k + ')';
+  };
+  addEventListener('resize', fit); fit();
+  const maxStep = s => Number(s.dataset.steps || 0);
+  const paint = () => {
+    slides.forEach((s, n) => s.classList.toggle('on', n === i));
+    const s = slides[i];
+    s.querySelectorAll('.st').forEach(e => e.classList.toggle('show', Number(e.dataset.s) <= step));
+    s.querySelectorAll('iframe[data-src]').forEach(f => { if (!f.src) f.src = f.dataset.src; });
+    const sec = s.dataset.sec || '';
+    bar.classList.toggle('hide', !sec);
+    const at = order.indexOf(sec);
+    pills.forEach((p, n) => { p.classList.toggle('now', n === at); p.classList.toggle('done', at > -1 && n < at); });
+    document.getElementById('pg').textContent = (i + 1) + ' / ' + slides.length;
+    document.getElementById('prog').style.width = ((i + 1) / slides.length * 100) + '%';
+    const line = s.querySelector('.scale .line i'); if (line) { line.style.transition = 'none'; line.style.width = '0'; requestAnimationFrame(() => { line.style.transition = 'width .9s ease .3s'; line.style.width = '0%'; }); }
+    try { history.replaceState(null, '', '#' + (i + 1)); } catch (_) {}
+  };
+  const next = () => { const s = slides[i]; if (step < maxStep(s)) { step++; paint(); return; } if (i < slides.length - 1) { i++; step = 0; paint(); } };
+  const prev = () => { if (step > 0) { step--; paint(); return; } if (i > 0) { i--; step = maxStep(slides[i]); paint(); } };
+  document.getElementById('next').addEventListener('click', e => { e.stopPropagation(); next(); });
+  document.getElementById('prev').addEventListener('click', e => { e.stopPropagation(); prev(); });
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === 'f' || e.key === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); }
+    else if (e.key === 'Home') { i = 0; step = 0; paint(); }
+  });
+  stage.addEventListener('click', e => { if (e.target.closest('a,button,iframe,.pc,.phone')) return; next(); });
+  const h = Number((location.hash || '').replace('#', ''));
+  if (h >= 1 && h <= slides.length) { i = h - 1; step = maxStep(slides[i]); }
+  paint();
+})();
+</script>
+</body>
+</html>

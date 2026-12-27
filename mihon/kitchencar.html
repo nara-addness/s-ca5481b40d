@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ベビーカステラのキッチンカー（お店の名前は、これから決めます）【見本のページ】</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --cream:#fff7e4;
+  --milk:#fffdf6;
+  --butter:#f8dd8c;
+  --butter-deep:#f3c64d;
+  --brown:#4a3222;
+  --brown-soft:#7b5e4a;
+  --stripe:#f1c95c;
+  --caramel:#c58238;
+  --line:#ecdcb4;
+  --maru:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  --pad:24px;
+}
+*{box-sizing:border-box}
+html{
+  background-color:#efe1bd;
+  background-image:radial-gradient(rgba(255,255,255,.42) 2px,transparent 2.600px);
+  background-size:26px 26px;
+  -webkit-text-size-adjust:100%;
+  scroll-behavior:smooth;
+}
+body{
+  margin:0;
+  color:var(--brown);
+  font-family:var(--maru);
+  font-weight:500;
+  font-size:15px;
+  line-height:1.95;
+  letter-spacing:.05em;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3,p,figure,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+p,h1,h2,h3,li{word-break:auto-phrase;line-break:strict}
+
+.page{
+  position:relative;
+  max-width:430px;
+  margin:0 auto;
+  background:var(--cream);
+  overflow:hidden;
+  box-shadow:0 0 0 1px rgba(90,60,30,.05),0 30px 80px rgba(110,80,30,.22);
+}
+
+/* ---------- ひさし ---------- */
+.awning{position:relative;z-index:3;height:26px;filter:drop-shadow(0 4px 5px rgba(120,84,30,.2));
+  background:repeating-linear-gradient(90deg,var(--stripe) 0 26px,var(--milk) 26px 52px) center top/auto 100%}
+.awning::after{content:"";position:absolute;left:0;right:0;top:25px;height:13px;
+  background:
+    radial-gradient(circle at 13px 0,var(--stripe) 12.600px,transparent 13.200px) 0 0/52px 13px repeat-x,
+    radial-gradient(circle at 13px 0,var(--milk) 12.600px,transparent 13.200px) 26px 0/52px 13px repeat-x}
+
+/* ---------- 最初の画面 ---------- */
+.hero{position:relative}
+.hero__name{padding:32px var(--pad) 16px;text-align:center;animation:fadeDown 1.200s .15s both}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.shop{font-weight:700;font-size:18px;letter-spacing:.14em;line-height:1.5}
+.shop-note{font-size:10.500px;letter-spacing:.08em;color:var(--brown-soft);line-height:1.6;margin-top:3px}
+.hero__visual{position:relative}
+.hero__photo{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--butter)}
+.hero__photo img{object-position:50% 52%;transform:scale(1.08);transform-origin:45% 62%;animation:heroZoom 8s cubic-bezier(.2,.6,.2,1) both}
+@keyframes heroZoom{from{transform:scale(1.15)}to{transform:scale(1.08)}}
+.hero__hill{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:34px;z-index:1;display:block}
+.badge{position:absolute;z-index:2;right:16px;bottom:-40px;width:100px;height:100px;filter:drop-shadow(0 6px 10px rgba(74,50,34,.2))}
+.badge__ring{transform-origin:60px 60px;animation:spin 36s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero__copy{position:relative;padding:30px var(--pad) 64px}
+.hero h1{font-weight:700;font-size:33px;line-height:1.5;letter-spacing:.08em}
+.hero h1 .mark{background:linear-gradient(transparent 62%,var(--butter) 62% 92%,transparent 92%)}
+.hero__lead{margin-top:16px;color:var(--brown-soft);font-size:14.500px}
+.hero__copy > *{animation:fadeUp 1.200s cubic-bezier(.2,.6,.2,1) both}
+.hero__copy > *:nth-child(1){animation-delay:.45s}
+.hero__copy > *:nth-child(2){animation-delay:.65s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- 共通の見出し ---------- */
+.sec-head{text-align:center}
+.balls{display:flex;justify-content:center;gap:7px;margin-bottom:14px}
+.balls i{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f9d58c 0 22%,#e9aa52 60%,#cf8a3a 100%)}
+.balls i:nth-child(2){transform:translateY(-5px)}
+.sec-head__en{font-weight:700;font-size:11.500px;letter-spacing:.3em;padding-left:.3em;color:var(--caramel);line-height:1.5}
+.sec-head h2{font-weight:700;font-size:24px;letter-spacing:.1em;line-height:1.6;margin-top:6px}
+.sec-head__sub{font-size:13px;color:var(--brown-soft);margin-top:6px}
+
+/* ---------- こだわり ---------- */
+.points{padding:20px var(--pad) 84px}
+.cards{margin-top:34px;display:grid;gap:16px}
+.card{display:grid;grid-template-columns:64px 1fr;column-gap:16px;align-items:center;background:var(--milk);border-radius:26px;padding:24px 22px 26px;box-shadow:0 10px 26px rgba(160,120,50,.10)}
+.card__icon{width:64px;height:64px;border-radius:50%;background:var(--butter);display:grid;place-items:center;color:var(--brown)}
+.card__icon svg{width:38px;height:38px}
+.card h3{font-weight:700;font-size:18px;letter-spacing:.06em;line-height:1.55}
+.card p{grid-column:1 / -1;margin-top:16px;padding-top:14px;border-top:2px dotted var(--line);font-size:14.500px;line-height:1.85;color:var(--brown-soft)}
+
+/* ---------- 波の区切り ---------- */
+.wave{display:block;width:100%;height:22px}
+.wave--up{margin-bottom:-1px}
+.wave--down{margin-top:-1px}
+.wave--milk{background:var(--milk)}
+
+/* ---------- メニュー ---------- */
+.menu{background:var(--butter);padding:62px var(--pad) 70px}
+.menu .sec-head__en{color:#a8691f}
+.menu__ph{position:relative;margin-top:34px;aspect-ratio:1/1;border-radius:30px;overflow:hidden;background:#f1cf7a;box-shadow:0 18px 36px rgba(120,80,20,.22)}
+.menu__card{position:relative;z-index:1;margin:-44px 14px 0;background:var(--milk);border-radius:24px;padding:26px 24px 26px;box-shadow:0 10px 24px rgba(120,80,20,.12)}
+.menu__card h3{font-weight:700;font-size:22px;letter-spacing:.1em;line-height:1.5}
+.menu__tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;color:#a8691f;background:#fdf0c4;border-radius:999px;padding:1px 12px;margin-bottom:8px}
+.menu__card p{margin-top:10px;font-size:14.500px;color:var(--brown-soft)}
+.menu__card p.menu__note{margin-top:14px;padding-top:14px;border-top:2px dotted var(--line);font-size:13px}
+
+/* ---------- 手元 ---------- */
+.making{padding:84px 0 88px}
+.making__ph{margin:0 var(--pad) 0 0;aspect-ratio:4/3;border-radius:0 30px 30px 0;overflow:hidden;background:var(--butter);box-shadow:0 16px 34px rgba(120,80,20,.16)}
+.making__ph img{object-position:42% 50%}
+.making__tx{padding:38px var(--pad) 0}
+.making__en{font-weight:700;font-size:11.500px;letter-spacing:.3em;color:var(--caramel);line-height:1.5}
+.making h2{font-weight:700;font-size:25px;letter-spacing:.08em;line-height:1.6;margin-top:8px}
+.making__tx p:last-child{margin-top:14px;color:var(--brown-soft)}
+
+/* ---------- 出店の予定 ---------- */
+.plan{background:var(--milk);padding:76px var(--pad) 70px}
+.area{display:flex;justify-content:center;margin-top:22px}
+.area span{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13.500px;letter-spacing:.12em;background:var(--butter);border-radius:999px;padding:5px 20px 5px 16px}
+.area svg{width:15px;height:15px}
+.plan__list{margin-top:26px;border-top:2px dotted var(--line)}
+.plan__list li{display:flex;align-items:center;gap:16px;padding:20px 6px;border-bottom:2px dotted var(--line);font-weight:700;font-size:17px;letter-spacing:.08em;line-height:1.6}
+.plan__list .ic{flex:none;width:46px;height:46px;border-radius:50%;background:var(--cream);display:grid;place-items:center;color:var(--caramel)}
+.plan__list .ic svg{width:26px;height:26px}
+.plan__note{margin-top:24px;text-align:center;font-size:14px;color:var(--brown-soft)}
+
+/* ---------- フォロー ---------- */
+.follow{position:relative;background:var(--brown);color:#fff3d6;padding:58px var(--pad) 38px;text-align:center}
+.follow .sec-head__en{color:var(--butter-deep)}
+.follow .sec-head h2{font-size:22.500px}
+.follow__lead{margin-top:14px;font-size:14px;color:#e2cfae}
+.btns{margin-top:32px;display:grid;gap:14px}
+.btn{
+  appearance:none;-webkit-appearance:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;min-height:62px;padding:0 20px;border-radius:999px;
+  font-family:var(--maru);font-weight:700;font-size:16px;letter-spacing:.1em;line-height:1.4;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,background-color .35s;
+}
+.btn svg{width:20px;height:20px;flex:none}
+.btn--main{background:var(--butter-deep);color:var(--brown);border:2px solid var(--butter-deep);box-shadow:0 6px 0 #c99a2c}
+.btn--sub{background:transparent;color:#fff3d6;border:2px solid rgba(255,243,214,.6)}
+.btn:hover{transform:translateY(-2px)}
+.btn--main:hover{box-shadow:0 8px 0 #c99a2c}
+.btn--sub:hover{background:rgba(255,243,214,.1)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn-note{margin-top:18px;font-size:11.500px;color:#bfa98a;letter-spacing:.06em}
+.foot{margin-top:60px;padding-top:32px;border-top:2px dotted rgba(255,243,214,.22)}
+.foot .shop{font-size:15.500px;color:#fff3d6}
+.foot .shop-note{color:#bfa98a}
+.sample{margin-top:22px;font-size:11px;line-height:1.9;color:#bfa98a;letter-spacing:.04em}
+
+/* ---------- お知らせ（見本） ---------- */
+.toast{position:fixed;left:50%;bottom:28px;z-index:20;transform:translate(-50%,16px);opacity:0;pointer-events:none;
+  background:rgba(50,33,22,.95);color:#fff3d6;font-size:13px;font-weight:700;letter-spacing:.06em;line-height:1.6;padding:12px 22px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);border:1px solid rgba(255,243,214,.2);transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- ふわっと出る動き ---------- */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv-ph img{transform:scale(1.07);transition:transform 2s cubic-bezier(.2,.6,.2,1)}
+.js .rv-ph.in img{transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero__photo img,.hero__name,.hero__copy > *,.badge__ring{animation:none !important}
+  .js .rv,.js .rv-ph img{opacity:1 !important;transform:none !important;transition:none !important}
+  .btn,.toast{transition:none}
+}
+@media (max-width:359px){
+  :root{--pad:20px}
+  .hero h1{font-size:29px}
+  .shop{font-size:16.500px}
+  .card{grid-template-columns:54px 1fr;column-gap:12px}
+  .card__icon{width:54px;height:54px}
+  .card h3{font-size:16.500px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="awning" aria-hidden="true"></div>
+
+  <!-- ① 最初の画面 -->
+  <header class="hero">
+    <div class="hero__name">
+      <p class="shop">ベビーカステラのキッチンカー</p>
+      <p class="shop-note">（お店の名前は、これから決めます）</p>
+    </div>
+    <div class="hero__visual">
+    <figure class="hero__photo">
+      <img src="img/kc_hero.webp" alt="イチョウの並ぶ広場にとまった、クリーム色と薄い黄色の小さなキッチンカー" width="1400" height="1867">
+      <svg class="hero__hill" viewBox="0 0 390 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34V26Q195-22 390 26V34Z" fill="#fff7e4"/></svg>
+    </figure>
+    <svg class="badge" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><path id="ring" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs>
+      <circle cx="60" cy="60" r="58" fill="#f8dd8c"/>
+      <circle cx="60" cy="60" r="31" fill="#fffdf6"/>
+      <g class="badge__ring"><text font-family="'Zen Maru Gothic',sans-serif" font-weight="700" font-size="10.500" fill="#4a3222"><textPath href="#ring" textLength="262" lengthAdjust="spacing">BABY CASTELLA ● KITCHEN CAR ●</textPath></text></g>
+      <text x="60" y="57" text-anchor="middle" font-family="'Zen Maru Gothic',sans-serif" font-weight="900" font-size="15" letter-spacing="1" fill="#4a3222">焼き</text>
+      <text x="60" y="75" text-anchor="middle" font-family="'Zen Maru Gothic',sans-serif" font-weight="900" font-size="15" letter-spacing="1" fill="#4a3222">たて</text>
+    </svg>
+    </div>
+    <div class="hero__copy">
+      <h1>焼きたてを、<br><span class="mark">ころんと袋で。</span></h1>
+      <p class="hero__lead">兵庫・大阪のイベントや学園祭に出店する、ベビーカステラのキッチンカーです。</p>
+    </div>
+  </header>
+
+  <!-- ② こだわり -->
+  <section class="points" aria-labelledby="h-points">
+    <div class="sec-head rv">
+      <div class="balls" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="sec-head__en">POINT</p>
+      <h2 id="h-points">3つのこだわり</h2>
+    </div>
+    <ul class="cards">
+      <li class="card rv">
+        <div class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15.500 12 34h16l2-18.500"/><path d="M10 15.500l2.500 2 2.500-2 2.500 2 2.500-2 2.500 2 2.500-2 2.500 2 2.500-2"/><circle cx="16" cy="10.500" r="3.600"/><circle cx="24" cy="10.500" r="3.600"/><circle cx="20" cy="6" r="3.600" fill="#f8dd8c"/></svg>
+        </div>
+        <h3>焼きたてを、<br>袋でお渡しします</h3>
+        <p>焼きあがったものを、紙の袋に。<br>あたたかいうちにお渡しします。</p>
+      </li>
+      <li class="card rv">
+        <div class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M5 28V15a2 2 0 0 1 2-2h17v15"/><path d="M24 18h6l5 5.500V28H24"/><path d="M3 13h23"/><path d="M9 18h10v5H9z"/><circle cx="11.500" cy="29.500" r="3" fill="#f8dd8c"/><circle cx="29.500" cy="29.500" r="3" fill="#f8dd8c"/><path d="M14.500 29.500h12"/></svg>
+        </div>
+        <h3>イベントや学園祭に、<br>出店します</h3>
+        <p>兵庫・大阪のイベントや学園祭へ、<br>キッチンカーで出かけます。</p>
+      </li>
+      <li class="card rv">
+        <div class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="25" r="7.500"/><circle cx="27" cy="25" r="7.500"/><circle cx="20" cy="14" r="7.500" fill="#f8dd8c"/><path d="M16.500 12a4 4 0 0 1 3-2.500"/></svg>
+        </div>
+        <h3>おやつに、<br>ちょうどいい大きさ</h3>
+        <p>ひと口サイズの、ころんとした形。<br>みんなで分けやすい大きさです。</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ③ メニュー -->
+  <svg class="wave wave--up" viewBox="0 0 390 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22V11c32.500-13 65-13 97.500 0s65 13 97.500 0 65-13 97.500 0 65 13 97.500 0V22Z" fill="#f8dd8c"/></svg>
+  <section class="menu" aria-labelledby="h-menu">
+    <div class="sec-head rv">
+      <p class="sec-head__en">MENU</p>
+      <h2 id="h-menu">メニュー</h2>
+    </div>
+    <figure class="menu__ph rv rv-ph">
+      <img src="img/kc_castella.webp" alt="白い紙袋に入った、焼きたてのベビーカステラ" width="1400" height="1400">
+    </figure>
+    <div class="menu__card rv">
+      <span class="menu__tag">見本のメニュー</span>
+      <h3>ベビーカステラ</h3>
+      <p>こんがり焼いて、白い紙の袋に。<br>湯気の立つうちに、お渡しします。</p>
+      <p class="menu__note">味の種類や袋の大きさは、<br>これから決めます。</p>
+    </div>
+  </section>
+  <svg class="wave wave--down" viewBox="0 0 390 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0V11c32.500 13 65 13 97.500 0s65-13 97.500 0 65 13 97.500 0 65-13 97.500 0V0Z" fill="#f8dd8c"/></svg>
+
+  <!-- ④ 作っている手元 -->
+  <section class="making" aria-labelledby="h-making">
+    <figure class="making__ph rv rv-ph">
+      <img src="img/kc_baking.webp" alt="鉄の型でベビーカステラを焼いている手元" width="1400" height="1050">
+    </figure>
+    <div class="making__tx rv">
+      <p class="making__en">MAKING</p>
+      <h2 id="h-making">鉄の型で、<br>ひとつずつ。</h2>
+      <p>竹ぐしでくるっと返して、こんがりと。<br>焼ける音と甘い香りも、楽しんでください。</p>
+    </div>
+  </section>
+
+  <!-- ⑤ 出店の案内 -->
+  <section class="plan" aria-labelledby="h-plan">
+    <div class="sec-head rv">
+      <div class="balls" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="sec-head__en">SCHEDULE</p>
+      <h2 id="h-plan">出店の予定（見本）</h2>
+    </div>
+    <p class="area rv"><span>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14.500S3 10 3 6.500a5 5 0 0 1 10 0C13 10 8 14.500 8 14.500Z"/><circle cx="8" cy="6.500" r="1.700"/></svg>
+      兵庫・大阪</span></p>
+    <ul class="plan__list">
+      <li class="rv">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h20"/><path d="M5 22V11l8-5 8 5v11"/><path d="M11 22v-5h4v5"/><path d="M13 6V2.500h4l-1 1.500 1 1.500h-4"/></svg></span>
+        大学の学園祭
+      </li>
+      <li class="rv">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5 3.500 12.500v2h19v-2L13 5Z"/><path d="M13 5V2.500"/><path d="M6 14.500V22M20 14.500V22"/><path d="M3.500 22h19"/><path d="M10 14.500c0 3 0 5 3 7.500 3-2.500 3-4.500 3-7.500"/></svg></span>
+        地域のイベント
+      </li>
+      <li class="rv">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h18l-2 10.500H6L4 11Z"/><path d="M8.500 11c0-4 2-6.500 4.500-6.500s4.500 2.500 4.500 6.500"/><path d="M10 15v3M13 15v3M16 15v3"/></svg></span>
+        マルシェ
+      </li>
+    </ul>
+    <p class="plan__note rv">日にちと場所は、決まったら<br>SNSでお知らせします。</p>
+  </section>
+
+  <svg class="wave wave--up wave--milk" viewBox="0 0 390 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22V11c32.500-13 65-13 97.500 0s65 13 97.500 0 65-13 97.500 0 65 13 97.500 0V22Z" fill="#4a3222"/></svg>
+  <!-- ⑥ フォロー・お知らせ -->
+  <section class="follow" aria-labelledby="h-follow">
+    <div class="sec-head rv">
+      <p class="sec-head__en">FOLLOW</p>
+      <h2 id="h-follow">出店のお知らせは、<br>SNSで。</h2>
+    </div>
+    <p class="follow__lead rv">焼いているようすも、少しずつお届けします。</p>
+    <div class="btns rv">
+      <button type="button" class="btn btn--main" data-demo>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16.500S3 12.400 3 7.800A3.600 3.600 0 0 1 10 6.400a3.600 3.600 0 0 1 7 1.400c0 4.600-7 8.700-7 8.700Z"/></svg>
+        SNSをフォローする
+      </button>
+      <button type="button" class="btn btn--sub" data-demo>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8.500a5 5 0 0 1 10 0c0 4 1.500 5 1.500 5h-13S5 12.500 5 8.500Z"/><path d="M8.500 16a1.600 1.600 0 0 0 3 0"/></svg>
+        お知らせを受け取る
+      </button>
+    </div>
+    <p class="btn-note">※ 見本のため、ボタンは動きません</p>
+
+    <footer class="foot">
+      <p class="shop">ベビーカステラのキッチンカー</p>
+      <p class="shop-note">（お店の名前は、これから決めます）</p>
+      <p class="sample">見本のページです。名前・内容は仮のものです。<br>写真はAIで作ったイメージです。</p>
+    </footer>
+  </section>
+</div>
+
+<div class="toast" role="status" aria-live="polite">見本のため、ボタンは動きません</div>
+
+<script>
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){
+    els.forEach(function(e){e.classList.add('in');});
+  }else{
+    var io=new IntersectionObserver(function(list){
+      list.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+      });
+    },{rootMargin:'0px 0px -40px 0px',threshold:.08});
+    els.forEach(function(e){io.observe(e);});
+  }
+  var toast=document.querySelector('.toast'),timer;
+  [].forEach.call(document.querySelectorAll('[data-demo]'),function(b){
+    b.addEventListener('click',function(){
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer=setTimeout(function(){toast.classList.remove('show');},2200);
+    });
+  });
+})();
+</script>
+</body>
+</html>
